@@ -45,4 +45,13 @@ https://github.com/leezil/drawingroot/wiki/polyline_distance
 이후 선과 선 사이의 평균 거리 오차를 계산하기 위한 비교용 샘플로 활용할 수 있다.<br>
 https://github.com/leezil/drawingroot/wiki/resample
 
+#### 1-6. 한 선에서 다른 선까지 평균 거리 계산하기
+측정할 선의 여러 위치에서 비교 대상 선까지 거리를 구하고, 평균적으로 얼마나 떨어져 있는지 계산한다.<br>
+이때 사용하는 것이 `mean_distance(source, target, count=64)` 함수이다.<br>
+`resample`로 source에 일정한 간격의 샘플 점을 배치하고, 각 점에서 target까지의 최단거리를 `polyline_distance`로 계산해 평균을 반환한다.<br>
+target은 재배치하지 않고 원본 선 그대로 사용하여 꼭짓점이 생략되는 문제를 피한다.<br>
+결과는 유사도 퍼센트가 아니라 입력 좌표와 같은 단위의 거리이며, 낮을수록 측정한 점들이 대상 선에 가깝다는 뜻이다.<br>
+source에서 target으로 측정하는 단방향 계산이므로 두 선을 바꾸면 결과가 달라질 수 있다.<br>
+또한 짧은 선이 긴 선의 일부와 겹치면 결과가 0이어도 전체 모양이 같다는 뜻은 아니며, 이를 보완하는 양방향 비교는 다음 단계에서 구현할 예정이다.<br>
+https://github.com/leezil/drawingroot/wiki/mean_distance
 
