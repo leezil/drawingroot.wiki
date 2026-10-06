@@ -17,7 +17,14 @@ https://github.com/leezil/drawingroot/wiki/distance
 마지막 점과 첫 점은 자동으로 연결하지 않으며, 시작점으로 돌아오는 선은 마지막 좌표에 시작점을 다시 넣어 표현한다.<br>
 https://github.com/leezil/drawingroot/wiki/length
 
-
+#### 1-3. 점과 선분 사이의 거리 계산하기
+경로의 점이 사용자가 그린 선에서 얼마나 떨어져 있는지 측정하기 위한 기초 기능이다.<br>
+이때 사용하는 것이 `segment_distance(point, start, end)` 함수이며, 점에서 선분까지의 최단거리를 계산한다.<br>
+점에서 수직으로 내린 위치가 선분 내부이면 해당 위치까지의 거리를, 선분 바깥이면 가까운 끝점까지의 거리를 계산한다.<br>
+시작점과 끝점이 같으면 기존 `distance` 함수를 사용해 두 점 사이의 거리를 반환한다.<br>
+이후 그림을 구성하는 여러 선분에 적용해 경로가 원본 선에서 얼마나 벗어났는지 측정하는 데 활용할 수 있다.<br>
+현재는 점 하나와 선분 하나의 거리만 계산하며, 그림 전체의 유사도 판단은 별도로 구현해야 한다.<br>
+https://github.com/leezil/drawingroot/wiki/segment_distance
 
 
 
