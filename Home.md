@@ -26,7 +26,14 @@ https://github.com/leezil/drawingroot/wiki/length
 현재는 점 하나와 선분 하나의 거리만 계산하며, 그림 전체의 유사도 판단은 별도로 구현해야 한다.<br>
 https://github.com/leezil/drawingroot/wiki/segment_distance
 
-
+#### 1-4. 점과 선 전체 사이의 거리 계산하기
+경로의 점 하나가 사용자가 그린 선 전체에서 얼마나 떨어져 있는지 측정하는 기능이다.<br>
+이때 사용하는 것이 `polyline_distance(point, points)` 함수이며, 선을 구성하는 각 구간에 `segment_distance`를 적용하고 가장 작은 거리를 반환한다.<br>
+좌표가 하나뿐이면 기존 `distance` 함수로 해당 점까지의 거리를 계산하고, 빈 목록이면 비교 대상이 없으므로 오류로 처리한다.<br>
+마지막 점과 첫 점은 자동으로 연결하지 않으며, 닫힌 선은 마지막 좌표에 시작점을 다시 넣어 표현한다.<br>
+이후 경로의 여러 점에 적용해 원본 선과의 평균 오차 등을 계산하는 기초로 활용할 수 있다.<br>
+현재는 점 하나와 선 전체의 최단거리만 계산하며, 진행 순서나 전체 모양의 유사도는 별도로 평가해야 한다.<br>
+https://github.com/leezil/drawingroot/wiki/polyline_distance
 
 
 
