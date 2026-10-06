@@ -9,6 +9,9 @@
 이때 사용하는 것이 distance 함수<br>
 https://github.com/leezil/drawingroot/wiki/distance
 
+length
+
+
 
 
 
