@@ -30,8 +30,16 @@ length([(0, 0), (3, 4), (6, 4)])
 [[0,0],[3,0],[3,4],[0,0]]
 결과: 12
 ```
-<img width="660" height="583" alt="image" src="https://github.com/user-attachments/assets/5c25e386-0f9f-46c1-a4e5-62de3ebf3271" />
-<img width="653" height="579" alt="image" src="https://github.com/user-attachments/assets/b8a30397-249e-41bf-b302-f4614681e23c" />
+<table>
+  <tr>
+    <td>
+      <img width="330" alt="열린 선의 길이: 7" src="https://github.com/user-attachments/assets/5c25e386-0f9f-46c1-a4e5-62de3ebf3271" />
+    </td>
+    <td>
+      <img width="330" alt="닫힌 선의 길이: 12" src="https://github.com/user-attachments/assets/b8a30397-249e-41bf-b302-f4614681e23c" />
+    </td>
+  </tr>
+</table>
 
 두 번째 입력은 마지막에 시작점을 다시 넣었기 때문에 돌아오는 구간까지 포함됩니다. 점이 없거나 하나뿐이면 연결할 구간이 없어 결과는 0입니다.<br>
 현재 화면은 손으로 그리는 캔버스가 아니라 좌표 목록으로 함수를 검증하는 최소 화면입니다.
