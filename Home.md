@@ -35,5 +35,14 @@ https://github.com/leezil/drawingroot/wiki/segment_distance
 현재는 점 하나와 선 전체의 최단거리만 계산하며, 진행 순서나 전체 모양의 유사도는 별도로 평가해야 한다.<br>
 https://github.com/leezil/drawingroot/wiki/polyline_distance
 
+#### 1-5. 선의 점을 일정한 간격으로 재배치하기
+사용자가 그린 선의 점 간격이 불균일하면, 이후 평균 오차를 계산할 때 점이 몰린 구간이 평가에 더 큰 영향을 줄 수 있다.<br>
+이때 사용하는 것이 `resample(points, count)` 함수이며, 원본 선을 따라 일정한 거리 간격으로 요청한 개수의 새 점을 배치한다.<br>
+기존 `length`와 `distance` 함수로 길이를 구하고, 각 목표 위치가 포함된 선분 내부의 좌표를 선형 보간으로 계산한다.<br>
+시작점과 끝점은 유지하며, 원본 좌표 목록은 수정하지 않고 새로운 목록을 반환한다.<br>
+점이 하나뿐이거나 선의 길이가 0이면 같은 좌표를 반복하고, 빈 목록이면 오류로 처리한다.<br>
+간격은 원본 선을 따라 측정하므로 새 점 사이의 직선거리가 항상 같지는 않으며, 점 개수가 적으면 꼭짓점이 생략될 수 있다.<br>
+이후 선과 선 사이의 평균 거리 오차를 계산하기 위한 비교용 샘플로 활용할 수 있다.<br>
+https://github.com/leezil/drawingroot/wiki/resample
 
 
