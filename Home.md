@@ -45,7 +45,9 @@ https://github.com/leezil/drawingroot/wiki/polyline_distance
 이후 선과 선 사이의 평균 거리 오차를 계산하기 위한 비교용 샘플로 활용할 수 있다.<br>
 https://github.com/leezil/drawingroot/wiki/resample
 
-#### 1-6. 한 선에서 다른 선까지 평균 거리 계산하기
+### 2.그림과 후보 경로의 차이 평가
+
+#### 2-1. 한 선에서 다른 선까지 평균 거리 계산하기
 측정할 선의 여러 위치에서 비교 대상 선까지 거리를 구하고, 평균적으로 얼마나 떨어져 있는지 계산한다.<br>
 이때 사용하는 것이 `mean_distance(source, target, count=64)` 함수이다.<br>
 `resample`로 source에 일정한 간격의 샘플 점을 배치하고, 각 점에서 target까지의 최단거리를 `polyline_distance`로 계산해 평균을 반환한다.<br>
@@ -55,7 +57,7 @@ source에서 target으로 측정하는 단방향 계산이므로 두 선을 바�
 또한 짧은 선이 긴 선의 일부와 겹치면 결과가 0이어도 전체 모양이 같다는 뜻은 아니며, 이를 보완하는 양방향 비교는 다음 단계에서 구현할 예정이다.<br>
 https://github.com/leezil/drawingroot/wiki/mean_distance
 
-#### 1-7. 두 선의 양방향 평균 거리 계산하기
+#### 2-2. 두 선의 양방향 평균 거리 계산하기
 두 선을 양방향으로 비교하여 단방향 측정에서 놓칠 수 있는 차이를 보완한다.<br>
 이때 사용하는 것이 `symmetric_mean_distance(a, b, count=64)` 함수이다.<br>
 기존 `mean_distance`로 a에서 b까지, b에서 a까지 평균 거리를 각각 계산하고 두 값의 평균을 반환한다.<br>
@@ -65,7 +67,7 @@ https://github.com/leezil/drawingroot/wiki/mean_distance
 같은 길을 왕복하거나 반대 방향으로 이동하는 차이는 충분히 판단하지 못하므로, 진행 순서 비교는 다음 단계에서 구현할 예정이다.<br>
 https://github.com/leezil/drawingroot/wiki/symmetric_mean_distance
 
-#### 1-8. 선의 진행 순서를 고려한 거리 비교하기
+#### 2-3. 선의 진행 순서를 고려한 거리 비교하기
 두 선이 비슷한 위치를 지나는 것뿐 아니라 비슷한 순서로 이어지는지 평가한다.<br>
 이때 사용하는 것이 `frechet(a, b)` 함수이며, 입력된 두 점 목록의 이산 프레셰 거리를 계산한다.<br>
 각 목록의 진행 순서를 유지하는 가능한 대응 중, 대응된 점 사이의 최대 거리를 가장 작게 만드는 값을 반환한다.<br>
