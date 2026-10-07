@@ -76,3 +76,11 @@ https://github.com/leezil/drawingroot/wiki/symmetric_mean_distance
 입력 점 목록을 그대로 비교하므로 같은 선도 점 배치에 따라 결과가 달라질 수 있으며, 실제 비교에서는 `resample`과 연결해 사용할 수 있다.<br>
 결과는 유사도 퍼센트가 아닌 거리이며, 방향·시작점 정렬이나 모든 불필요한 왕복 판별은 별도로 처리해야 한다.<br>
 https://github.com/leezil/drawingroot/wiki/frechet
+
+#### 2-4. 두 선의 점을 균등하게 재배치한 뒤 진행 순서 비교하기
+같은 선이라도 입력 점의 개수와 간격이 다르면 기존 `frechet`의 결과가 달라질 수 있다.<br>
+이 영향을 줄이기 위해 사용하는 것이 `resampled_frechet(a, b, count=64)` 함수이다.<br>
+두 선을 각각 `resample`로 같은 개수의 균등 샘플로 준비한 뒤, `frechet`으로 진행 순서를 고려한 거리를 계산한다.<br>
+원본 좌표 목록은 변경하지 않으며, 위치·크기·회전·시작점·방향을 자동으로 맞추지는 않는다.<br>
+결과는 유사도 퍼센트가 아닌 거리이며, 샘플 개수가 적으면 중간 굴곡을 놓칠 수 있으므로 0이 전체 선의 완전한 일치를 보장하지는 않는다.<br>
+https://github.com/leezil/drawingroot/wiki/resampled_frechet
